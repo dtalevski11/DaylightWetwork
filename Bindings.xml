@@ -1,0 +1,23 @@
+<Bindings>
+    <!-- CLICK bindings, not Lua calls: a key bound this way clicks the secure
+         button itself, which is the only path allowed to use an item. A body
+         calling :Click() runs insecure and the application is refused. -->
+    <Binding name="CLICK WetworkButton2:LeftButton" category="BINDING_HEADER_WETWORK">
+    </Binding>
+    <Binding name="CLICK WetworkButton3:LeftButton" category="BINDING_HEADER_WETWORK">
+    </Binding>
+    <Binding name="CLICK WetworkButton1:LeftButton" category="BINDING_HEADER_WETWORK">
+    </Binding>
+    <Binding name="CLICK WetworkButton4:LeftButton" category="BINDING_HEADER_WETWORK">
+    </Binding>
+    <Binding name="CLICK WetworkBothButton:LeftButton" category="BINDING_HEADER_WETWORK">
+    </Binding>
+    <Binding name="CLICK WetworkBothStoneButton:LeftButton" category="BINDING_HEADER_WETWORK">
+    </Binding>
+    <Binding name="CLICK WetworkTea:LeftButton" category="BINDING_HEADER_WETWORK">
+    </Binding>
+    <Binding name="CLICK WetworkPickLock:LeftButton" category="BINDING_HEADER_WETWORK">
+    </Binding>
+    <Binding name="CLICK WetworkMidButton:LeftButton" category="BINDING_HEADER_WETWORK">
+    </Binding>
+</Bindings>
