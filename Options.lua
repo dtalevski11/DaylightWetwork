@@ -73,8 +73,8 @@ me.AddOptionsGroup("Wetwork.main", {
           desc = "Pulses the icon while a coating is low on time or charges.",
           default = D.flashLow },
 
-        { type = "toggle", key = "fadeBare", label = "Fade when spent",
-          desc = "Fades a button only when the weapon is carrying nothing and your bags are empty of it too.",
+        { type = "toggle", key = "fadeBare", label = "Fade when bare",
+          desc = "Fades a button whenever that weapon is carrying nothing, so a bright button always means a coated weapon.",
           default = D.fadeBare },
 
         { type = "toggle", key = "everyRank", label = "Every poison rank",

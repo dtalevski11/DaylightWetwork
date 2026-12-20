@@ -2,9 +2,8 @@
 ## Title: |cff6ad48fWet|rwork (DaylightUI Plugin)
 ## Notes: Four buttons for your poisons and stones: one click to re-apply, right-click to pick.
 ## Author: KillaBunny
-## Version: 1.0.2
+## Version: 1.0.3
 ## X-Website: https://github.com/dtalevski11/DaylightWetwork
-## X-Curse-Project-ID: 1889011
 ## X-Category: Rogue
 ## X-License: MIT
 ## Dependencies: DaylightUI

@@ -384,12 +384,11 @@ local function updateButton(b)
 
     b.icon:SetTexture(texture or "Interface\\Icons\\INV_Misc_QuestionMark")
 
-    -- Faded means there is nothing on the weapon AND nothing in the bags to
-    -- fix it with. Either on its own is not worth fading for: a live coating
-    -- is a working button whatever the bags say, and a full bag is a button
-    -- worth pressing whatever the weapon says.
+    -- Faded means nothing is on the weapon. The bags do not come into it: a
+    -- bright button should mean the weapon is coated, and only that, so that
+    -- the bar can be read at a glance without counting anything.
     local have = picked and ns.Have(picked) or 0
-    local dim = Get("fadeBare") and not coat and have == 0
+    local dim = Get("fadeBare") and not coat
 
     b.icon:SetDesaturated(dim and true or false)
     b:SetAlpha(dim and 0.45 or 1)
@@ -397,11 +396,16 @@ local function updateButton(b)
 
     -- Charges: a poison thing. A stone never shows one. A poison dies by
     -- charges as often as by the clock, so they get their own low mark.
+    -- Charges belong to poisons. A stone reports zero, which means "not
+    -- counted" and never "run out", so a zero is not a warning and is not
+    -- drawn. Guarded on the number as well as the slot, because a coating
+    -- that lands in the wrong slot should still not invent a warning.
     local chargeMark = Get("lowCharges") or 0
-    local lowCharge = coat and slot.kind == "poison" and coat.charges
-        and chargeMark > 0 and coat.charges <= chargeMark
+    local counts = coat and slot.kind == "poison"
+        and coat.charges and coat.charges > 0
+    local lowCharge = counts and chargeMark > 0 and coat.charges <= chargeMark
 
-    if coat and slot.kind == "poison" and Get("charges") and coat.charges then
+    if counts and Get("charges") then
         b.charges:SetText(coat.charges)
         if lowCharge then
             b.charges:SetTextColor(LOW[1], LOW[2], LOW[3])

@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.0.3
+
+### Fixed
+
+- A weapon carrying both a stone and a poison showed each on the other's
+  button. The tooltip and the client's own enchant list name coatings in
+  different orders, and the two were being paired off by position. Each
+  coating is now identified on its own, by its enchant icon, which belongs to
+  one item and needs no list order to be right.
+- Stones no longer pulse as though they were spent. A stone reports zero
+  charges, which means "not counted" rather than "run out", so a zero is
+  neither drawn nor warned about.
+
+### Changed
+
+- A button fades whenever that weapon is bare, rather than only when your bags
+  are empty of the coating as well. A bright button now means a coated weapon
+  and nothing else.
+
 ## 1.0.2
 
 ### Added

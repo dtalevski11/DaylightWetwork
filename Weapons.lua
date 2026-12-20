@@ -122,6 +122,23 @@ local function coatings(slot)
     local out   = {}
 
     if api then
+        -- The tooltip lists coatings in its own order and the API lists them
+        -- in another, so pairing them off by position puts a stone's clock on
+        -- the poison button as soon as a weapon carries both. Each entry is
+        -- identified on its own instead, and only what is left over is paired
+        -- by position.
+        local taken = {}
+
+        local function claim(wantKind)
+            for i, n in ipairs(named) do
+                if not taken[i] and n.kind == wantKind then
+                    taken[i] = true
+                    return n
+                end
+            end
+            return nil
+        end
+
         for i, e in ipairs(api) do
             local rec = {
                 seconds = e.ms and (e.ms / 1000) or nil,
@@ -129,22 +146,53 @@ local function coatings(slot)
                 icon    = e.icon,
                 id      = e.id,
             }
-            local n = named[i]
-            if n then
-                rec.name, rec.kind = n.name, n.kind
-                if e.id and not InCombatLockdown() then ns.known[e.id] = n.name end
-            elseif e.id and ns.known[e.id] then
+
+            -- Best first: an id this character has already seen named.
+            if e.id and ns.known[e.id] then
                 rec.name = ns.known[e.id]
                 local info = ns.InfoByName(rec.name)
                 rec.kind = info and info.kind
             end
+
+            -- Then the enchant's own icon, which belongs to one item.
+            if not rec.kind and ns.KindByIcon then
+                rec.kind = ns.KindByIcon(e.icon)
+            end
+
+            -- With a kind in hand, take the tooltip line that agrees with it.
+            if rec.kind then
+                local n = claim(rec.kind)
+                if n then
+                    rec.name = rec.name or n.name
+                    if e.id and not InCombatLockdown() then
+                        ns.known[e.id] = n.name
+                    end
+                end
+            end
+
             out[#out + 1] = rec
+            out[#out].pending = (rec.kind == nil) and i or nil
+        end
+
+        -- Anything still unidentified falls back to position, among the
+        -- tooltip lines nobody claimed.
+        for _, rec in ipairs(out) do
+            if not rec.kind then
+                for i, n in ipairs(named) do
+                    if not taken[i] then
+                        taken[i] = true
+                        rec.name, rec.kind = n.name, n.kind
+                        break
+                    end
+                end
+            end
+            rec.pending = nil
         end
         -- The tooltip saw a coating the API did not report (a secret entry in a
         -- fight): keep it, with a name but no clock.
-        if #named > #api then
-            for i = #api + 1, #named do
-                out[#out + 1] = { name = named[i].name, kind = named[i].kind }
+        for i, n in ipairs(named) do
+            if not taken[i] then
+                out[#out + 1] = { name = n.name, kind = n.kind }
             end
         end
         return out

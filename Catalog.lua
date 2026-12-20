@@ -115,6 +115,30 @@ function ns.IconFor(id)
     return "Interface\\Icons\\INV_Misc_QuestionMark"
 end
 
+-- Which kind a coating is, asked of its icon. The weapon enchant carries an
+-- icon, and that icon belongs to one item, so it answers "stone or poison?"
+-- on its own. Built on first use, because the client has to have loaded the
+-- item before it will hand over a texture.
+local kindByIcon, iconMapBuilt = {}, false
+
+function ns.KindByIcon(icon)
+    if not icon then return nil end
+    if not iconMapBuilt then
+        local missing = false
+        for id, info in pairs(ns.byID) do
+            local t = ns.IconFor(id)
+            if t and t ~= "Interface\\Icons\\INV_Misc_QuestionMark" then
+                kindByIcon[t] = info.kind
+            else
+                missing = true
+            end
+        end
+        -- One pass short of complete is not worth caching: try again later.
+        iconMapBuilt = not missing
+    end
+    return kindByIcon[icon]
+end
+
 ---------------------------------------------------------------------------
 -- What is in the bags, counted by item ID
 ---------------------------------------------------------------------------
