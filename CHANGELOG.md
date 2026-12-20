@@ -1,50 +1,81 @@
 # Changelog
 
+## 1.0.2
+
+### Added
+
+- **Weapon check on a pull.** A word when a fight opens on a weapon that is
+  bare, nearly out of time, or nearly out of charges. It uses the same two
+  thresholds the buttons use, says nothing about a coating you have no
+  replacement for, and keeps quiet for twenty seconds afterwards so pulling
+  three packs in a row is not three warnings about the same dagger. On by
+  default, with an option to restrict it to instances and an optional tone.
+- **`/ww check`** asks the same question without waiting for a fight.
+
+### Fixed
+
+- The in-game icon is white on a clear background, as Daylight UI expects, so
+  it is tinted with the plugin colour rather than painted green on green. The
+  colour icon moved to the addon list, where nothing tints it.
+
 ## 1.0.1
 
-- The poison bench button works again. The stock window's drag strip covers the
-  header, and the bench sat under it, so every click went to the strip instead
-  of the button. It is lifted above the strip now, and has its own hover
-  outline.
-- The bench casts by name against your own spellbook, so a server that gives
-  the poison skill its own spell is followed rather than the client's spell of
-  the same name.
-- Pick Lock is found in the spellbook too, instead of a hardcoded id, and keeps
-  its icon when it is found that way.
-- Turning off Pick Lock or Thistle Tea no longer leaves an empty button frame
-  on the bar: the skin is a separate frame and was not being hidden with its
-  button.
-- The threat line moves freely up and down instead of sitting above or below,
-  and can be set to any thickness. Zero really is flush with the buttons now;
-  a gap used to be added behind the setting. Far enough down it runs through
-  the middle of the icons, and it draws over them rather than behind.
-- Settings and Bench both close what they opened on a second click.
-- `/ww bench` reports what the bench button is armed with and what your
-  spellbook holds.
+First public release.
 
-## 1.0.0
+### The bar
 
-First release.
+- Four coating buttons: a stone and a poison for each weapon, mirrored around
+  the middle.
+- Left click re-applies what you chose last for that slot. Right click opens a
+  picker, and clicking an entry applies it there and then.
+- The icon shows what is on the weapon. Not what you picked, not what you
+  started applying and called off.
+- Time left under each button, how many you are carrying on the icon, charges
+  remaining beside it.
+- A button pulses when its coating is nearly gone on time or on charges, and
+  fades only when the weapon is bare and your bags are empty of it.
+- Optional Thistle Tea and Pick Lock buttons at the ends.
+- Button size, the gap inside a hand, the split between hands, and which hand
+  sits on the left.
 
-- Four coating buttons: a stone and a poison per weapon, mirrored.
-- Left click re-applies the last pick; right click opens a picker that applies
-  on click.
-- The icon shows what is on the weapon, never an unapplied pick.
-- Time left under each button, bag count top left, charges bottom right.
-- Fades when the weapon is bare and the bags are empty; pulses when a coating
-  is low on time or charges.
-- Stock window: poisons by best learned rank, every grade of stone, the rogue
-  tools, eleven reagents and unopened junkboxes, with what the reagents would
-  make. Collapsible sections, remembered per character.
-- A threat line across the bar, growing from the middle outwards, green through
-  yellow to red, full red once something has pulled. Off by default.
-- A single warning tone as a hostile mob crosses into range, with trilaterated
-  distance and per-creature learning, stealth kept separate. Off by default.
-  Neutral mobs are ignored.
-- Thistle Tea and Pick Lock buttons on the bar, both optional.
-- The poison bench opens from the stock window.
-- Keybindings for each hand, both poisons, both stones, tea, lockpicking and
-  the stock window.
+### The stock window
+
+- Poisons by the best rank you have learned, every grade of stone paired edge
+  and blunt, the rogue tools, eleven reagents and your unopened junkboxes.
+- What your reagents would make, with each recipe on hover and the ingredient
+  that is holding you up named.
+- Sections fold away, and stay that way per character.
+- Read only. It buys nothing and crafts nothing; the Bench button opens your
+  poison crafting when you want to act on what you see.
+
+### The threat line
+
+- A line across the bar that grows from the middle outwards as something
+  hostile closes on you, green through yellow to red, and full red the moment
+  something pulls.
+- Sits anywhere above or below the buttons, at any thickness, and can be run
+  straight through the middle of the icons.
+- An optional single tone as a mob crosses into range.
+- Distances are measured by crossing range checks from different spots rather
+  than guessed, and each creature's pull range is learned from the distance you
+  were standing at when it pulled. Stealthed and unstealthed are learned apart.
+- Neutral mobs are ignored.
+- Both the line and the tone are off until you turn them on.
+
+### Everything else
+
+- Keybindings for each hand, both poisons at once, both stones at once, tea,
+  lockpicking and the stock window.
 - Drag to move, with a padlock in the stock window. Positions save per
   character.
-- Follows Daylight's movers and fade.
+- Follows your Daylight UI accent, font, movers and fade.
+- Switches itself off entirely on any class but a rogue.
+- Spells are read from your own spellbook rather than hardcoded, so a server
+  that gives the poison skill or Pick Lock its own spell is followed.
+
+### Commands
+
+- `/ww` settings, `/ww stock` the stock window, `/ww check` are my weapons
+  ready, `/ww range` what the range checks answer now, `/ww forget` drop every
+  learned pull range, `/ww scan` find coatings the catalog does not know,
+  `/ww bench` what the bench button is armed with.

@@ -55,6 +55,10 @@ ns.DEFAULTS = {
     pickButton  = true,  -- pick lock, at the right end
     everyRank = false,  -- flyout: every rank, not just the best one you carry
 
+    pullWarn      = true,     -- say something when a fight opens on a bad weapon
+    pullWarnWhere = "always", -- "always" or "instances"
+    pullWarnSound = false,    -- a tone with it
+
     gauge       = false, -- the threat line above the bar
     gaugeAlways = false, -- keep it on screen even with nothing near
     gaugeY      = 8,     -- the line's height, from the top edge of the buttons:

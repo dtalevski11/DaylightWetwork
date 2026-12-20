@@ -2,14 +2,14 @@
 ## Title: |cff6ad48fWet|rwork (DaylightUI Plugin)
 ## Notes: Four buttons for your poisons and stones: one click to re-apply, right-click to pick.
 ## Author: KillaBunny
-## Version: 1.0.1
+## Version: 1.0.2
 ## X-Website: https://github.com/dtalevski11/DaylightWetwork
 ## X-Category: Rogue
 ## X-License: MIT
 ## Dependencies: DaylightUI
 ## Category: DaylightUI Plugins
 ## Group: DaylightWetwork
-## IconTexture: Interface\AddOns\DaylightWetwork\icon
+## IconTexture: Interface\AddOns\DaylightWetwork\iconfull
 ## SavedVariables: WetworkLore
 ## SavedVariablesPerCharacter: WetworkChoices, WetworkPanels
 ## DefaultState: enabled
@@ -25,4 +25,5 @@ Stock.lua
 Locate.lua
 Proximity.lua
 Gauge.lua
+Alert.lua
 Options.lua

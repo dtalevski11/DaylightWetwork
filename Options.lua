@@ -89,6 +89,21 @@ me.AddOptionsGroup("Wetwork.main", {
 me.AddOptionsGroup("Wetwork.main", {
     label = "Close-range warning",
     items = {
+        { type = "toggle", key = "pullWarn", label = "Check my weapons on a pull",
+          desc = "A word when a fight opens on a weapon that is bare, nearly out of time, or nearly out of charges. It uses the two warning thresholds above, and says nothing about a coating you could not replace anyway.",
+          default = D.pullWarn },
+
+        { type = "dropdown", key = "pullWarnWhere", label = "Check",
+          values = { always = "Wherever I am", instances = "Only in instances" },
+          desc = "Out in the world most fights are not worth a word.",
+          default = D.pullWarnWhere,
+          disabled = function(get) return not get("pullWarn") end },
+
+        { type = "toggle", key = "pullWarnSound", label = "With a sound",
+          desc = "A tone alongside the message.",
+          default = D.pullWarnSound,
+          disabled = function(get) return not get("pullWarn") end },
+
         { type = "toggle", key = "gauge", label = "Threat line",
           desc = "A line above the bar that grows from the middle outwards as something closes on you, green to yellow to red. Full red once something has pulled.",
           default = D.gauge },
@@ -176,12 +191,14 @@ local function help()
     print("|cff6ad48fWetwork|r")
     print("  |cffffd100/ww|r          settings")
     print("  |cffffd100/ww stock|r    what is in your bags")
+    print("  |cffffd100/ww check|r    are my weapons ready")
     print("  |cffffd100/ww range|r    what the range checks answer right now")
     print("  |cffffd100/ww forget|r   forget every learned pull range")
     print("  |cffffd100/ww scan|r     find coatings the catalog does not know")
     print("  |cffffd100/ww spells|r   which rogue spells were resolved")
     print("  |cffffd100/ww perf|r     what the close-range warning costs")
     print("  |cffffd100/ww sounds|r   play every warning sound in turn")
+    print("  |cffffd100/ww bench|r    what the bench button is armed with")
     print("  |cffffd100/ww debug|r    what each button is armed with")
 end
 
@@ -243,6 +260,9 @@ SlashCmdList["WETWORK"] = function(msg)
                 .. " of a frame budget at 60 fps.")
         end
         ns.sweepN, ns.sweepMs, ns.sweepWorst = 0, 0, 0
+
+    elseif msg == "check" then
+        if ns.CheckCoatings then ns.CheckCoatings() end
 
     elseif msg == "bench" then
         if ns.BenchReport then ns.BenchReport() end
