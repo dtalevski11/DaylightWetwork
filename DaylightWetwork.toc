@@ -4,6 +4,7 @@
 ## Author: KillaBunny
 ## Version: 1.0.3
 ## X-Website: https://github.com/dtalevski11/DaylightWetwork
+## X-Curse-Project-ID: 1889011
 ## X-Category: Rogue
 ## X-License: MIT
 ## Dependencies: DaylightUI
